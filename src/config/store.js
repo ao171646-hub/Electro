@@ -10,17 +10,17 @@ export const store = {
   demoMode: true,
 
   /** Código ISO de la moneda (USD, EUR, CUP, DOP, COP, MXN...) y formato regional. */
-  currency: 'USD',
+  currency: 'USD , EUR , CUP',
   locale: 'es-US',
 
   contact: {
-    whatsapp: '', // Solo dígitos con prefijo de país, sin "+". Ej.: 5351234567
-    phone: '',
-    email: '',
+    whatsapp: '56739610', // Solo dígitos con prefijo de país, sin "+". Ej.: 5351234567
+    phone: '56739610',
+    email: 'ao171646@gmail.com',
     address: '',
     hours: '',
-    facebook: '', // URL completa: https://facebook.com/tu-pagina
-    instagram: '', // URL completa: https://instagram.com/tu-cuenta
+    facebook: 'https://www.facebook.com/share/14yYBRCVwW8/?mibextid=wwXlfr', // URL completa: https://facebook.com/tu-pagina
+    instagram: 'https://www.instagram.com/alejandrito.osorio?cnvx=ZnNodXpqMTlhMmNk&utm_source=qr', // URL completa: https://instagram.com/tu-cuenta
   },
 
   /** Cambia confirmed a true SOLO cuando el servicio sea real y escribe sus condiciones en text. */
