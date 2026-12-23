@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0f172a;
+  --color-electric: #2563eb;
+  --color-mist: #f8fafc;
+  --color-promo: #f97316;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.14);
+  --shadow-lift: 0 4px 8px rgb(15 23 42 / 0.05), 0 24px 40px -18px rgb(37 99 235 / 0.3);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-mist text-night font-sans antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  :focus-visible { outline: 3px solid var(--color-electric); outline-offset: 2px; }
+  button, [role="button"], select, label { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+/* @utility permite reutilizarla con @apply en las variantes de abajo. */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition active:scale-[0.97] disabled:opacity-50 disabled:active:scale-100;
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn-primary { @apply btn bg-electric text-white hover:bg-blue-700; }
+  /* Texto oscuro sobre naranja: el blanco no alcanza el contraste AA. */
+  .btn-promo { @apply btn bg-promo text-night hover:bg-orange-400; }
+  .btn-dark { @apply btn bg-night text-white hover:bg-slate-700; }
+  .btn-ghost { @apply btn border border-slate-300 bg-white text-night hover:border-electric hover:text-electric; }
+  .btn-whatsapp { @apply btn bg-[#0f7a4a] text-white hover:bg-[#0b633c]; }
+  .icon-btn { @apply relative inline-flex size-11 shrink-0 items-center justify-center rounded-xl transition hover:bg-slate-100 active:scale-95; }
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-soft; }
+  .field { @apply min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 text-base sm:text-sm; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em] text-electric; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
